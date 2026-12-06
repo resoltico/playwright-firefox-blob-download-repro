@@ -1,0 +1,10 @@
+{
+  "name": "playwright-firefox-blob-download-repro",
+  "private": true,
+  "scripts": {
+    "repro": "node repro.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}
