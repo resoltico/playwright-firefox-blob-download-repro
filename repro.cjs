@@ -1,3 +1,10 @@
+const count = process.argv[2];
+const iterations = count === undefined ? 30 : Number(count);
+if ((count !== undefined && !/^[0-9]+$/.test(count)) || !Number.isSafeInteger(iterations) || iterations < 1) {
+  console.error("Usage: node repro.cjs [positive safe integer trial count]");
+  process.exit(1);
+}
+
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs/promises");
@@ -6,7 +13,6 @@ const { firefox } = require("playwright");
 
 const bytes = Buffer.alloc(457, 42);
 const digest = crypto.createHash("sha256").update(bytes).digest("base64");
-const iterations = Number(process.argv[2] ?? "30");
 
 const html = `<!doctype html><button>Download</button><script>
 const release = Promise.withResolvers();
